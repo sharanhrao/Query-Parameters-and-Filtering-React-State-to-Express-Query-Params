@@ -10,7 +10,7 @@ function ThreadList() {
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("newest");
 
-  const debouncedSearch = useDebounce(search, 300);
+  const debouncedSearch = useDebounce(search.trim(), 300);
 
   const { data = [], isPending, isError, isFetching } = useQuery({
     queryKey: ["threads", { search: debouncedSearch, sort }],
